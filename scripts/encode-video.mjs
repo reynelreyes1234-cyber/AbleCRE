@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Compresses the aerial drone video for the hero.
+ * Compresses the hero video (scrubbed by scroll on every device).
  *
- *   npm run encode-video -- path/to/drone.mov
+ *   npm run encode-video -- path/to/video.mp4
  *
  * Writes to public/media:
- *   hero-walkthrough.mp4          1920px wide, H.264, no audio, < 8 MB, short GOP so scroll-scrubbing stays smooth
- *   hero-walkthrough-mobile.mp4   960px wide, < 3 MB (plays on a slow loop on phones)
+ *   hero-walkthrough.mp4          1920px wide, H.264, no audio, < 8 MB, every frame a keyframe so scroll-seeking stays smooth
+ *   hero-walkthrough-mobile.mp4   960px wide, < 3 MB for phones
  * Requires ffmpeg (brew install ffmpeg / apt install ffmpeg).
  */
 import { execFileSync } from 'node:child_process';
@@ -15,7 +15,7 @@ import path from 'node:path';
 
 const input = process.argv[2];
 if (!input || !existsSync(input)) {
-  console.error('Usage: npm run encode-video -- path/to/drone-video.mp4');
+  console.error('Usage: npm run encode-video -- path/to/video.mp4');
   process.exit(1);
 }
 const out = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'public', 'media');
@@ -28,9 +28,9 @@ for (const v of variants) {
   for (let crf = 23; crf <= 37; crf += 2) {
     execFileSync('ffmpeg', [
       '-v', 'error', '-y', '-i', input, '-an',
-      '-vf', `scale='min(${v.width},iw)':-2,fps=30`,
+      '-vf', `scale='min(${v.width},iw)':-2`,
       '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
-      '-g', '10', '-keyint_min', '10', '-sc_threshold', '0',
+      '-g', '1', '-keyint_min', '1', '-sc_threshold', '0',
       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dest,
     ]);
     const size = statSync(dest).size;
