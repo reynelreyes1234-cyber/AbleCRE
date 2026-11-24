@@ -30,7 +30,7 @@ All files live in `public/media`:
 
 | File | Used for |
 |---|---|
-| `hero-walkthrough.mp4` / `-mobile.mp4` | Hero: waterfront-home walkthrough, scrubbed by scroll (every frame a keyframe for smooth seeking; 6.3 MB / 2.7 MB) |
+| `hero-walkthrough.mp4` / `-mobile.mp4` | Hero: waterfront-home walkthrough, scrubbed by scroll. 1080p desktop / 720p phones, every frame a keyframe for smooth seeking (11.5 MB / 4.7 MB) |
 | `hero-poster.webp` | First frame, shown instantly and used for reduced motion |
 | `home-garden.webp` | "Buying & investing" card, sold card 1 |
 | `home-sold.webp` | Image-expansion section, "Selling" card, sold card 2 |
