@@ -31,6 +31,7 @@ All files live in `public/media`:
 | File | Used for |
 |---|---|
 | `hero-walkthrough.mp4` / `-mobile.mp4` | Hero: waterfront-home walkthrough, scrubbed by scroll. 1080p desktop / 720p phones, every frame a keyframe for smooth seeking (11.5 MB / 4.7 MB) |
+| `hero-frames/f001–f094.webp` | Phones & tablets: 94 portrait (720×1080) frames from the 1080p walkthrough, scrubbed on a canvas. Mobile Safari seeks video too slowly for smooth scroll-scrubbing (4.5 MB total, loaded progressively) |
 | `hero-poster.webp` | First frame, shown instantly and used for reduced motion |
 | `home-garden.webp` | "Buying & investing" card, sold card 1 |
 | `home-sold.webp` | Image-expansion section, "Selling" card, sold card 2 |

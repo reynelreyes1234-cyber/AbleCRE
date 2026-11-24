@@ -202,13 +202,22 @@ function initHero() {
 
   /* Intro: no loader. Straight into the first frame with a slow settle while scene 1 rises in. */
   const first = parts[0];
-  gsap
+  const intro = gsap
     .timeline()
     .fromTo(media, { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.out' }, 0)
     .from(first.words, { yPercent: 118, duration: 1.7, stagger: 0.1, ease: 'power4.out' }, 0.45)
     .from(first.extras, { opacity: 0, y: 14, duration: 1.4, ease: 'power3.out' }, 0.3)
     .from(foot, { opacity: 0, duration: 1.6, ease: 'power2.out' }, 1.2)
     .from('[data-nav]', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 1.0);
+
+  // If someone scrolls before the intro has finished (common on phones), jump the intro to its end.
+  // Otherwise it keeps writing scene 1's position and the title never leaves, overlapping later titles.
+  const finishIntro = () => {
+    if (scrollY < 12) return;
+    removeEventListener('scroll', finishIntro);
+    if (intro.isActive() || intro.progress() < 1) intro.progress(1);
+  };
+  addEventListener('scroll', finishIntro, { passive: true });
 
   /* Scroll timeline: titles enter and leave scene by scene */
   const sceneAt = (p) => {
@@ -237,8 +246,8 @@ function initHero() {
         .to(extras, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, start + 0.01);
     }
     if (i < parts.length - 1) {
-      tl.to(words, { yPercent: -118, duration: 0.04, stagger: 0.006, ease: 'power2.in' }, end - 0.04)
-        .to(extras, { opacity: 0, y: -10, duration: 0.03, ease: 'power1.in' }, end - 0.04);
+      tl.fromTo(words, { yPercent: 0 }, { yPercent: -118, duration: 0.04, stagger: 0.006, ease: 'power2.in', immediateRender: false }, end - 0.04)
+        .fromTo(extras, { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.03, ease: 'power1.in', immediateRender: false }, end - 0.04);
     }
   });
 
@@ -246,7 +255,17 @@ function initHero() {
     .to(foot, { opacity: 0, duration: 0.06, ease: 'none' }, 0.78)
     .fromTo(hero, { scale: 1, '--dim': 0, borderRadius: 0 }, { scale: 0.9, '--dim': 0.75, borderRadius: 28, duration: 0.2, ease: 'none' }, 0.8);
 
-  /* Video scrubbing: scroll position → currentTime, eased so the camera glides */
+  const progressToFrame = (st) => Math.min(1, st.progress / VIDEO_END);
+
+  if (!finePointer) {
+    // Touch devices: mobile Safari seeks video slowly and a 16:9 file cropped to a tall screen looks soft,
+    // so phones get a portrait (720×1080) still-frame sequence drawn to a canvas instead.
+    video.remove();
+    initFrameSequence(cam, track, progressToFrame);
+    return;
+  }
+
+  /* Desktop video scrubbing: scroll position → currentTime, eased so the camera glides */
   if (!heroSrc) return;
   video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
   video.addEventListener('error', () => video.remove(), { once: true }); // missing file → the poster still carries the hero
@@ -270,6 +289,90 @@ function initHero() {
     current += (target - current) * 0.1;
     const t = Math.min(duration - 0.04, current * duration);
     if (!video.seeking && Math.abs(video.currentTime - t) > 1 / 48) video.currentTime = t;
+  });
+}
+
+/* ---------------------------------------------------------
+   Touch devices: scroll-scrubbed image sequence on a canvas
+   (94 portrait frames cut from the 1080p walkthrough)
+   --------------------------------------------------------- */
+function initFrameSequence(cam, track, progressToFrame) {
+  const COUNT = 94;
+  const src = (i) => `/media/hero-frames/f${String(i + 1).padStart(3, '0')}.webp`;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hero-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  cam.append(canvas);
+  const ctx = canvas.getContext('2d');
+
+  const frames = new Array(COUNT);
+  let target = 0;
+  let current = 0;
+  let drawn = -1;
+
+  // Load the first frame immediately, then coarse-to-fine (every 16th, 8th, 4th…) so scrubbing
+  // works early and simply gets smoother as the rest arrive.
+  const order = [];
+  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < COUNT; i += step) if (!order.includes(i)) order.push(i);
+  let next = 0;
+  const loadNext = () => {
+    if (next >= order.length) return;
+    const i = order[next++];
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      frames[i] = img;
+      if (i === 0) canvas.classList.add('is-ready');
+      drawn = -1; // a nearer frame may now be available
+      loadNext();
+    };
+    img.onerror = loadNext;
+    img.src = src(i);
+  };
+  for (let k = 0; k < 4; k++) loadNext(); // 4 parallel requests
+
+  const nearest = (i) => {
+    for (let d = 0; d < COUNT; d++) {
+      if (frames[i - d]) return frames[i - d];
+      if (frames[i + d]) return frames[i + d];
+    }
+    return null;
+  };
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    drawn = -1;
+  };
+  resize();
+  addEventListener('resize', resize);
+
+  const draw = (i) => {
+    const img = nearest(i);
+    if (!img) return;
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // object-fit: cover
+    const w = img.naturalWidth * s;
+    const h = img.naturalHeight * s;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  };
+
+  ScrollTrigger.create({
+    trigger: track,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (st) => (target = progressToFrame(st)),
+  });
+  gsap.ticker.add(() => {
+    current += (target - current) * 0.12;
+    const i = Math.round(current * (COUNT - 1));
+    if (i !== drawn) {
+      draw(i);
+      if (frames[i]) drawn = i; // keep redrawing until the exact frame has loaded
+    }
   });
 }
 
