@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AbleCRE — Miami Real Estate Investment &amp; Brokerage</title>
+    <meta name="description" content="AbleCRE is a Miami real estate brokerage led by broker Isael Prieto. 16 years in investment and brokerage, building strategies for banks, investors and homeowners." />
+    <meta name="theme-color" content="#0c0f1d" />
+    <meta property="og:title" content="AbleCRE — Unlocking the value of real estate" />
+    <meta property="og:description" content="Real estate investment and brokerage in Miami for banks, investors and homeowners." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/media/hero-poster.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/media/hero-poster.webp" />
+    <script>
+      // Hide the hero copy until JS has split it into words (prevents a flash before the intro).
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced-motion');
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" data-nav>
+      <a class="nav-logo" href="#top" aria-label="AbleCRE home">
+        <img src="/media/logo.png" alt="AbleCRE" width="120" height="40" data-logo />
+        <span class="wordmark" aria-hidden="true">able<i></i></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#specialty">Specialty</a>
+        <a href="#sold">Sold</a>
+      </nav>
+      <a class="btn btn--accent magnetic nav-cta" href="mailto:admin@ablecre.com?subject=Meeting%20request">
+        <span>Book a meeting</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="sr-only">Menu</span><i></i><i></i>
+      </button>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+      <nav aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#specialty">Specialty</a>
+        <a href="#sold">Sold</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--accent" href="mailto:admin@ablecre.com?subject=Meeting%20request">Book a meeting</a>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero-track" id="top" aria-label="Introduction">
+        <div class="hero" data-hero>
+          <div class="hero-media" data-hero-media>
+            <video
+              class="hero-video"
+              muted
+              playsinline
+              preload="auto"
+              poster="/media/hero-poster.webp"
+              aria-hidden="true"
+              data-hero-video
+              data-src-desktop="/media/hero-aerial.mp4"
+              data-src-mobile="/media/hero-aerial-mobile.mp4"
+            ></video>
+          </div>
+          <div class="hero-shade" data-hero-shade></div>
+
+          <div class="hero-copy" data-hero-copy>
+            <p class="eyebrow hero-eyebrow">AbleCRE <span class="dot"></span> Miami, Florida</p>
+            <h1 class="hero-title" data-split="hero">Unlocking the <em>value</em> of real estate.</h1>
+          </div>
+
+          <p class="hero-line2" aria-hidden="true" data-hero-line2>
+            <span>Banks.</span> <span><em>Investors.</em></span> <span>Homeowners.</span>
+          </p>
+
+          <div class="hero-foot" data-hero-foot>
+            <span>Investment &amp; brokerage</span>
+            <span class="scroll-cue"><i></i>Scroll</span>
+            <span>16 years of experience</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="panel panel--paper" id="about" data-panel>
+        <div class="panel-inner">
+          <div class="section-head">
+            <p class="eyebrow"><span class="idx">01</span> About</p>
+            <h2 class="h2" data-split>Your <em>reliable</em> real estate partner.</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="lead" data-fade>
+                For 16 years we have worked across real estate investment and brokerage, building strategies for
+                <strong>banks</strong>, <strong>investors</strong> and <strong>homeowners</strong>.
+              </p>
+              <ul class="pillars" role="list">
+                <li data-fade><span class="pillar-n">i.</span><h3>Reduce risk</h3><p>Decisions grounded in a clear read of the property, the market and the paperwork.</p></li>
+                <li data-fade><span class="pillar-n">ii.</span><h3>Maximize returns</h3><p>Pricing, positioning and timing built around what the asset can really deliver.</p></li>
+                <li data-fade><span class="pillar-n">iii.</span><h3>Save time</h3><p>One team handling the details so you can stay focused on the decision.</p></li>
+                <li data-fade><span class="pillar-n">iv.</span><h3>Preserve assets</h3><p>Strategies designed to protect value, not just close a transaction.</p></li>
+              </ul>
+            </div>
+
+            <article class="broker-card" data-fade>
+              <figure class="media broker-photo parallax" data-label="Isael Prieto — headshot" data-cursor="Isael">
+                <img src="/media/team-isael.webp" alt="Portrait of Isael Prieto, broker at AbleCRE" loading="lazy" width="900" height="1125" />
+              </figure>
+              <div class="broker-meta">
+                <p class="eyebrow">Broker</p>
+                <h3 class="broker-name">Isael <em>Prieto</em></h3>
+                <p>16 years in real estate investment and brokerage. Isael leads the AbleCRE team and works directly with clients to buy, sell and invest.</p>
+                <a class="link-arrow" href="mailto:admin@ablecre.com?subject=Meeting%20with%20Isael%20Prieto">Book a meeting with Isael <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IMAGE EXPANSION ============ -->
+      <section class="expand-track" aria-label="Our approach" data-expand>
+        <div class="expand-sticky" data-expand-sticky>
+          <h2 class="expand-text">
+            <span class="ex-l" data-ex-l>Seeing the</span>
+            <span class="ex-gap" aria-hidden="true"></span>
+            <span class="ex-r" data-ex-r><em>value</em> in every deal.</span>
+          </h2>
+          <figure class="media expand-frame" data-expand-frame data-label="Aerial still — Miami" data-cursor="View">
+            <img src="/media/still-1.webp" alt="Aerial view over Miami" loading="lazy" width="2200" height="1238" />
+          </figure>
+          <p class="expand-caption" data-expand-caption>
+            Banks, investors, homeowners. <em>One partner</em> on every side of the deal.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="panel panel--ink on-dark" id="services" data-panel>
+        <div class="panel-inner">
+          <div class="section-head section-head--split">
+            <div>
+              <p class="eyebrow"><span class="idx">02</span> Services</p>
+              <h2 class="h2" data-split>Whichever side of the deal you're <em>on.</em></h2>
+            </div>
+            <p class="section-note" data-fade>Selling, buying, investing or renting: a single team with investment and brokerage experience, start to finish.</p>
+          </div>
+
+          <ul class="service-cards" role="list">
+            <li class="service-card" data-fade>
+              <a href="mailto:admin@ablecre.com?subject=Selling%20a%20property" data-cursor="Sell">
+                <figure class="media parallax" data-label="Service photo — Selling">
+                  <img src="/media/still-2.webp" alt="Residential property in Miami" loading="lazy" width="2200" height="1238" />
+                </figure>
+                <div class="service-meta">
+                  <span class="service-n">01</span>
+                  <h3>Selling</h3>
+                  <p>Pricing, marketing and negotiation built to get the most from your property.</p>
+                </div>
+              </a>
+            </li>
+            <li class="service-card" data-fade>
+              <a href="mailto:admin@ablecre.com?subject=Buying%20%26%20investing" data-cursor="Invest">
+                <figure class="media parallax" data-label="Service photo — Buying &amp; investing">
+                  <img src="/media/sold-1.webp" alt="Home recently sold by AbleCRE" loading="lazy" width="2200" height="1650" />
+                </figure>
+                <div class="service-meta">
+                  <span class="service-n">02</span>
+                  <h3>Buying <em>&amp;</em> investing</h3>
+                  <p>Acquisition and investment analysis for buyers and investors who want clarity before they commit.</p>
+                </div>
+              </a>
+            </li>
+            <li class="service-card" data-fade>
+              <a href="mailto:admin@ablecre.com?subject=Renting" data-cursor="Rent">
+                <figure class="media parallax" data-label="Service photo — Renting">
+                  <img src="/media/sold-3.webp" alt="Rental home" loading="lazy" width="2200" height="1650" />
+                </figure>
+                <div class="service-meta">
+                  <span class="service-n">03</span>
+                  <h3>Renting</h3>
+                  <p>Placing the right tenants and the right homes, for owners and renters alike.</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ SPECIALTY ============ -->
+      <section class="panel panel--stone" id="specialty" data-panel>
+        <div class="panel-inner">
+          <div class="section-head section-head--split">
+            <div>
+              <p class="eyebrow"><span class="idx">03</span> Specialty</p>
+              <h2 class="h2" data-split>Complex transactions, <em>handled with care.</em></h2>
+            </div>
+            <p class="section-note" data-fade>When a sale involves courts, trustees or estates, experience matters. These are the transactions we specialize in.</p>
+          </div>
+
+          <ol class="specialty-list" role="list">
+            <li data-fade>
+              <span class="sp-n">01</span>
+              <h3>Bankruptcy</h3>
+              <p>Real estate sales within bankruptcy proceedings, coordinated with trustees and counsel.</p>
+            </li>
+            <li data-fade>
+              <span class="sp-n">02</span>
+              <h3>Receivership</h3>
+              <p>Managing and selling property placed under a court-appointed receiver.</p>
+            </li>
+            <li data-fade>
+              <span class="sp-n">03</span>
+              <h3>Probate</h3>
+              <p>Helping families and estates sell inherited property with patience and clarity.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ SOLD ============ -->
+      <section class="panel panel--paper" id="sold" data-panel>
+        <div class="panel-inner">
+          <div class="section-head section-head--split">
+            <div>
+              <p class="eyebrow"><span class="idx">04</span> Track record</p>
+              <h2 class="h2" data-split>Recently <em>sold.</em></h2>
+            </div>
+            <a class="link-arrow" href="https://www.instagram.com/" target="_blank" rel="noopener" data-fade>More on Instagram <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <!-- Fill in the [ ] placeholders with real, verified details before launch. -->
+          <ul class="sold-grid" role="list">
+            <li class="sold-card" data-fade>
+              <figure class="media parallax" data-label="Sold home — photo 1" data-cursor="View">
+                <img src="/media/sold-1.webp" alt="Exterior of a home recently sold by AbleCRE" loading="lazy" width="1600" height="2000" />
+                <span class="tag">Sold</span>
+              </figure>
+              <div class="sold-meta">
+                <h3><span class="ph">[Neighborhood]</span></h3>
+                <p><span class="ph">[Beds / baths]</span> <span class="ph">[Sale price]</span></p>
+              </div>
+            </li>
+            <li class="sold-card" data-fade>
+              <figure class="media parallax" data-label="Sold home — photo 2" data-cursor="View">
+                <img src="/media/sold-2.webp" alt="Exterior of a home recently sold by AbleCRE" loading="lazy" width="1600" height="2000" />
+                <span class="tag">Sold</span>
+              </figure>
+              <div class="sold-meta">
+                <h3><span class="ph">[Neighborhood]</span></h3>
+                <p><span class="ph">[Beds / baths]</span> <span class="ph">[Sale price]</span></p>
+              </div>
+            </li>
+            <li class="sold-card" data-fade>
+              <figure class="media parallax" data-label="Sold home — photo 3 (rental)" data-cursor="View">
+                <img src="/media/sold-3.webp" alt="Three-bedroom, two-bathroom rental home" loading="lazy" width="1600" height="2000" />
+                <span class="tag">Rented</span>
+              </figure>
+              <div class="sold-meta">
+                <h3><span class="ph">[Neighborhood]</span></h3>
+                <p>3 bd / 2 ba · Rental <span class="ph">[Monthly rent]</span></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ TEAM ============ -->
+      <section class="panel panel--ink on-dark" id="team" data-panel>
+        <div class="panel-inner">
+          <div class="section-head">
+            <p class="eyebrow"><span class="idx">05</span> Team</p>
+            <h2 class="h2" data-split>The people behind <em>the deal.</em></h2>
+          </div>
+
+          <ul class="team-grid" role="list">
+            <li class="team-card" data-fade>
+              <figure class="media parallax" data-label="Isael Prieto — headshot">
+                <img src="/media/team-isael.webp" alt="Isael Prieto" loading="lazy" width="900" height="1125" />
+              </figure>
+              <h3>Isael Prieto</h3>
+              <p class="role">Broker</p>
+              <p>16 years in real estate. Isael leads the team and helps clients buy, sell and invest.</p>
+            </li>
+            <li class="team-card" data-fade>
+              <figure class="media parallax" data-label="Miguel Abinader — headshot">
+                <img src="/media/team-miguel.webp" alt="Miguel Abinader" loading="lazy" width="900" height="1125" />
+              </figure>
+              <h3>Miguel Abinader</h3>
+              <p class="role">Senior Associate</p>
+              <p>Focused on property acquisition, investment analysis and market trends.</p>
+            </li>
+            <li class="team-card" data-fade>
+              <figure class="media parallax" data-label="Ashley Galvez — headshot">
+                <img src="/media/team-ashley.webp" alt="Ashley Galvez" loading="lazy" width="900" height="1125" />
+              </figure>
+              <h3>Ashley Galvez</h3>
+              <p class="role">Associate</p>
+              <p>Focused on securing property investments, market research and managing listing performance.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT / FOOTER ============ -->
+      <footer class="panel panel--night on-dark contact" id="contact" data-panel>
+        <div class="panel-inner">
+          <div class="contact-top">
+            <div>
+              <p class="eyebrow"><span class="idx">06</span> Contact</p>
+              <h2 class="h2" data-split>Let's talk about your <em>next move.</em></h2>
+            </div>
+            <a class="btn btn--accent btn--lg magnetic" href="mailto:admin@ablecre.com?subject=Meeting%20request"><span>Book a meeting</span></a>
+          </div>
+
+          <div class="contact-grid">
+            <div data-fade>
+              <p class="label">Call</p>
+              <a class="contact-big" href="tel:+13055098530">(305) 509-8530</a>
+            </div>
+            <div data-fade>
+              <p class="label">Email</p>
+              <a class="contact-big" href="mailto:admin@ablecre.com">admin@ablecre.com</a>
+            </div>
+            <div data-fade>
+              <p class="label">Office</p>
+              <address>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=2256+W+78+St%2C+Miami%2C+FL+33016" target="_blank" rel="noopener">2256 W 78 St.<br />Miami, FL 33016</a>
+              </address>
+            </div>
+            <div data-fade>
+              <p class="label">Follow</p>
+              <ul class="socials" role="list">
+                <!-- TODO: replace with AbleCRE's exact profile URLs -->
+                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="mega-wordmark" aria-hidden="true">able<i></i></p>
+
+          <div class="footer-base">
+            <span>© <span data-year>2026</span> AbleCRE. All rights reserved.</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div class="cursor" aria-hidden="true" data-cursor-root>
+      <div class="cursor-ring"><span class="cursor-label" data-cursor-label></span></div>
+      <div class="cursor-dot"></div>
+    </div>
+  </body>
+</html>

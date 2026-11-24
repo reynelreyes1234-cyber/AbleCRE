@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+public/media/_raw
+# the prototype is a large single file with base64 media; keep it out of git
+AbleCRE-website.html
