@@ -30,15 +30,16 @@ All files live in `public/media`:
 
 | File | Used for |
 |---|---|
-| `home-garden.webp` | Hero still, "Buying & investing" card, sold card 1 |
+| `hero-walkthrough.mp4` / `-mobile.mp4` | Hero: waterfront-home walkthrough, scrubbed by scroll (every frame a keyframe for smooth seeking; 6.3 MB / 2.7 MB) |
+| `hero-poster.webp` | First frame, shown instantly and used for reduced motion |
+| `home-garden.webp` | "Buying & investing" card, sold card 1 |
 | `home-sold.webp` | Image-expansion section, "Selling" card, sold card 2 |
 | `home-rental.webp` | "Renting" card, sold card 3 (3 bd / 2 ba for rent) |
 | `team-isael.webp`, `team-miguel.webp`, `team-ashley.webp` | Team + broker card |
 | `logo.svg`, `og-image.jpg` | Logo (vector) and social share image |
-| `hero-aerial.mp4`, `hero-aerial-mobile.mp4` | **Not added yet.** The drone video |
 
-**Adding the drone video:** `npm run encode-video -- path/to/drone.mp4` (needs `ffmpeg`).
-That writes both hero files at web-ready sizes. The hero switches from the still photo to the scroll-scrubbed video on its own.
+**Hero scenes:** five titles appear as the camera moves entry → living room → great room → terrace → pool. Scene timing lives in `SCENES` in `src/main.js`; the titles are the `[data-scene]` blocks in `index.html`.
+**Shareable preview:** `npm run build-preview` writes `preview/ablecre-preview.html`, one self-contained file.
 If you later get the original prototype (`AbleCRE-website.html`), `npm run extract-media` pulls its embedded base64 media into `public/media`.
 
 ## Deploy

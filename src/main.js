@@ -166,67 +166,110 @@ function splitWords(el) {
 }
 
 /* ---------------------------------------------------------
-   Hero: intro, pinned scrub, line sequence, dim + scale
+   Hero: scroll-controlled walkthrough video, one title per scene
    --------------------------------------------------------- */
 function initHero() {
+  // Scene windows as fractions of the hero scroll. They follow the camera path:
+  // entry → living room → great room → terrace → pool & skyline.
+  const SCENES = [
+    [0.0, 0.13],
+    [0.17, 0.31],
+    [0.35, 0.49],
+    [0.53, 0.66],
+    [0.7, 0.86],
+  ];
+  const VIDEO_END = 0.84; // the video hits its last frame here; About slides over from 0.8 → 1
+
   const track = $('.hero-track');
   const hero = $('[data-hero]');
   const media = $('[data-hero-media]');
   const cam = $('[data-hero-cam]');
-  const copy = $('[data-hero-copy]');
-  const title = $('.hero-title');
-  const eyebrow = $('.hero-eyebrow');
   const foot = $('[data-hero-foot]');
-  const line2 = $('[data-hero-line2]');
-  const line2Words = $$('span', line2).filter((s) => s.parentElement === line2);
-  const words = splitWords(title);
+  const scenes = $$('[data-scene]');
+  const indexEl = $('[data-scene-index]');
+  const bar = $('[data-scene-bar]');
 
-  /* Intro — no loader: straight into the aerial with a slow settle */
-  gsap.set(copy, { visibility: 'visible' });
-  gsap.set(line2, { opacity: 1 });
-  gsap.set(line2Words, { opacity: 0, yPercent: 60 });
+  const parts = scenes.map((el) => ({
+    words: splitWords($('[data-split]', el)),
+    extras: $$('.eyebrow, .scene-sub', el),
+  }));
+
+  gsap.set(scenes, { visibility: 'visible' });
+  parts.slice(1).forEach(({ words, extras }) => {
+    gsap.set(words, { yPercent: 118 });
+    gsap.set(extras, { opacity: 0, y: 14 });
+  });
+
+  /* Intro: no loader. Straight into the first frame with a slow settle while scene 1 rises in. */
+  const first = parts[0];
   gsap
     .timeline()
     .fromTo(media, { scale: 1.24 }, { scale: 1, duration: 3.6, ease: 'power2.out' }, 0)
-    .from(words, { yPercent: 118, duration: 1.7, stagger: 0.1, ease: 'power4.out' }, 0.45)
-    .from(eyebrow, { opacity: 0, y: 14, duration: 1.4, ease: 'power3.out' }, 0.3)
+    .from(first.words, { yPercent: 118, duration: 1.7, stagger: 0.1, ease: 'power4.out' }, 0.45)
+    .from(first.extras, { opacity: 0, y: 14, duration: 1.4, ease: 'power3.out' }, 0.3)
     .from(foot, { opacity: 0, duration: 1.6, ease: 'power2.out' }, 1.2)
     .from('[data-nav]', { opacity: 0, duration: 1.6, ease: 'power2.out' }, 1.0);
 
-  /* Scroll sequence (hero stays pinned via CSS sticky inside a 3×vh track) */
-  gsap
-    .timeline({ scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 1.2 } })
-    .to(title, { yPercent: -35, opacity: 0, filter: 'blur(6px)', duration: 0.26, ease: 'power1.in' }, 0.06)
-    .to([eyebrow, foot], { opacity: 0, duration: 0.14, ease: 'none' }, 0.04)
-    .to(line2Words, { opacity: 1, yPercent: 0, duration: 0.12, stagger: 0.035, ease: 'power2.out' }, 0.26)
-    .to(line2Words, { opacity: 0, yPercent: -50, filter: 'blur(4px)', duration: 0.1, stagger: 0.025, ease: 'power1.in' }, 0.5)
-    .fromTo(cam, { scale: 1, yPercent: 0 }, { scale: 1.16, yPercent: -4, duration: 1, ease: 'none' }, 0) // slow camera push
-    .fromTo(hero, { scale: 1, '--dim': 0, borderRadius: 0 }, { scale: 0.9, '--dim': 0.75, borderRadius: 28, duration: 0.5, ease: 'none' }, 0.5);
+  /* Scroll timeline: titles enter and leave scene by scene */
+  const sceneAt = (p) => {
+    let i = 0;
+    SCENES.forEach(([start], k) => { if (p >= start - 0.02) i = k; });
+    return i;
+  };
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: track,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 1,
+      onUpdate: (st) => {
+        indexEl.textContent = String(sceneAt(st.progress) + 1).padStart(2, '0');
+        bar.style.transform = `scaleX(${Math.min(1, st.progress / SCENES[SCENES.length - 1][1])})`;
+      },
+    },
+  });
+  tl.set({}, {}, 1); // timeline length = 1, so positions below read as scroll fractions
 
-  /* Video */
+  parts.forEach(({ words, extras }, i) => {
+    const [start, end] = SCENES[i];
+    if (i > 0) {
+      tl.to(words, { yPercent: 0, duration: 0.05, stagger: 0.008, ease: 'power3.out' }, start)
+        .to(extras, { opacity: 1, y: 0, duration: 0.04, ease: 'power2.out' }, start + 0.01);
+    }
+    if (i < parts.length - 1) {
+      tl.to(words, { yPercent: -118, duration: 0.04, stagger: 0.006, ease: 'power2.in' }, end - 0.04)
+        .to(extras, { opacity: 0, y: -10, duration: 0.03, ease: 'power1.in' }, end - 0.04);
+    }
+  });
+
+  tl.fromTo(cam, { scale: 1 }, { scale: 1.06, duration: 0.8, ease: 'none' }, 0) // a little extra depth on top of the camera move
+    .to(foot, { opacity: 0, duration: 0.06, ease: 'none' }, 0.78)
+    .fromTo(hero, { scale: 1, '--dim': 0, borderRadius: 0 }, { scale: 0.9, '--dim': 0.75, borderRadius: 28, duration: 0.2, ease: 'none' }, 0.8);
+
+  /* Video scrubbing: scroll position → currentTime, eased so the camera glides */
   if (!heroSrc) return;
   video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
-  video.addEventListener('error', () => video.remove(), { once: true }); // no video yet → the still photo carries the hero
+  video.addEventListener('error', () => video.remove(), { once: true }); // missing file → the poster still carries the hero
   video.src = heroSrc;
-  const touch = !finePointer;
-  if (touch) {
-    // Phones: seeking on scroll is choppy — let it play slowly in a loop instead.
-    video.loop = true;
-    video.playbackRate = 0.8;
-    video.autoplay = true;
-    video.play().catch(() => {});
-    return;
-  }
+  video.load();
+  // iOS only buffers video after a play() call; prime it on the first touch.
+  addEventListener('touchstart', () => video.play().then(() => video.pause()).catch(() => {}), { once: true, passive: true });
+
   let duration = 0;
   let target = 0;
   let current = 0;
   video.addEventListener('loadedmetadata', () => (duration = video.duration || 0));
-  ScrollTrigger.create({ trigger: track, start: 'top top', end: 'bottom top', onUpdate: (s) => (target = s.progress) });
+  ScrollTrigger.create({
+    trigger: track,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (st) => (target = Math.min(1, st.progress / VIDEO_END)),
+  });
   gsap.ticker.add(() => {
     if (!duration) return;
-    current += (target - current) * 0.08; // eased scrub: camera glides rather than jumps
-    const t = Math.min(duration - 0.05, current * duration);
-    if (!video.seeking && Math.abs(video.currentTime - t) > 1 / 60) video.currentTime = t;
+    current += (target - current) * 0.1;
+    const t = Math.min(duration - 0.04, current * duration);
+    if (!video.seeking && Math.abs(video.currentTime - t) > 1 / 48) video.currentTime = t;
   });
 }
 

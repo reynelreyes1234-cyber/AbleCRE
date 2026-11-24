@@ -5,8 +5,8 @@
  *   npm run encode-video -- path/to/drone.mov
  *
  * Writes to public/media:
- *   hero-aerial.mp4          1920px wide, H.264, no audio, < 8 MB, short GOP so scroll-scrubbing stays smooth
- *   hero-aerial-mobile.mp4   960px wide, < 3 MB (plays on a slow loop on phones)
+ *   hero-walkthrough.mp4          1920px wide, H.264, no audio, < 8 MB, short GOP so scroll-scrubbing stays smooth
+ *   hero-walkthrough-mobile.mp4   960px wide, < 3 MB (plays on a slow loop on phones)
  * Requires ffmpeg (brew install ffmpeg / apt install ffmpeg).
  */
 import { execFileSync } from 'node:child_process';
@@ -20,8 +20,8 @@ if (!input || !existsSync(input)) {
 }
 const out = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'public', 'media');
 const variants = [
-  { file: 'hero-aerial.mp4', width: 1920, budget: 7.8 * 1024 * 1024 },
-  { file: 'hero-aerial-mobile.mp4', width: 960, budget: 3 * 1024 * 1024 },
+  { file: 'hero-walkthrough.mp4', width: 1920, budget: 7.8 * 1024 * 1024 },
+  { file: 'hero-walkthrough-mobile.mp4', width: 960, budget: 3 * 1024 * 1024 },
 ];
 for (const v of variants) {
   const dest = path.join(out, v.file);

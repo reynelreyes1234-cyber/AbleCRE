@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/media/home-garden.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/media/hero-poster.webp" fetchpriority="high" />
     <script>
       // Hide the hero copy until JS has split it into words (prevents a flash before the intro).
       document.documentElement.classList.add('js');
@@ -58,39 +58,60 @@
     </div>
 
     <main id="main">
-      <!-- ============ HERO ============ -->
+      <!-- ============ HERO: scroll-controlled walkthrough, one title per scene ============ -->
       <section class="hero-track" id="top" aria-label="Introduction">
         <div class="hero" data-hero>
           <div class="hero-media" data-hero-media>
             <div class="hero-cam" data-hero-cam>
-            <img class="hero-still" src="/media/home-garden.webp" alt="" width="1206" height="1146" fetchpriority="high" />
-            <video
-              class="hero-video"
-              muted
-              playsinline
-              preload="auto"
-              aria-hidden="true"
-              data-hero-video
-              data-src-desktop="/media/hero-aerial.mp4"
-              data-src-mobile="/media/hero-aerial-mobile.mp4"
-            ></video>
+              <img class="hero-still" src="/media/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" />
+              <video
+                class="hero-video"
+                muted
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+                data-hero-video
+                data-src-desktop="/media/hero-walkthrough.mp4"
+                data-src-mobile="/media/hero-walkthrough-mobile.mp4"
+              ></video>
             </div>
           </div>
           <div class="hero-shade" data-hero-shade></div>
 
-          <div class="hero-copy" data-hero-copy>
+          <!-- Scene 1 — entry -->
+          <div class="scene scene--bl scene--first" data-scene>
             <p class="eyebrow hero-eyebrow">AbleCRE <span class="dot"></span> Miami, Florida</p>
             <h1 class="hero-title" data-split="hero">Unlocking the <em>value</em> of real estate.</h1>
           </div>
-
-          <p class="hero-line2" aria-hidden="true" data-hero-line2>
-            <span>Banks.</span> <span><em>Investors.</em></span> <span>Homeowners.</span>
-          </p>
+          <!-- Scene 2 — living room -->
+          <div class="scene scene--center" data-scene>
+            <p class="eyebrow">Who we work with</p>
+            <p class="scene-title" data-split="scene">Banks. <em>Investors.</em> Homeowners.</p>
+          </div>
+          <!-- Scene 3 — great room, view opens -->
+          <div class="scene scene--br" data-scene>
+            <p class="eyebrow">Experience</p>
+            <p class="scene-title" data-split="scene">16 years in <em>investment</em> &amp; brokerage.</p>
+          </div>
+          <!-- Scene 4 — terrace -->
+          <div class="scene scene--bl" data-scene>
+            <p class="eyebrow">Strategy</p>
+            <p class="scene-title" data-split="scene">Reduce risk. <em>Maximize</em> returns.</p>
+            <p class="scene-sub">Save time. Preserve assets.</p>
+          </div>
+          <!-- Scene 5 — pool &amp; skyline -->
+          <div class="scene scene--center" data-scene>
+            <p class="eyebrow">AbleCRE</p>
+            <p class="scene-title scene-title--xl" data-split="scene">Real estate, <em>made able.</em></p>
+          </div>
 
           <div class="hero-foot" data-hero-foot>
-            <span>Investment &amp; brokerage</span>
+            <span class="hero-foot-l">Investment &amp; brokerage</span>
+            <span class="scene-meter" aria-hidden="true">
+              <span class="scene-count"><b data-scene-index>01</b> / 05</span>
+              <span class="scene-bar"><i data-scene-bar></i></span>
+            </span>
             <span class="scroll-cue"><i></i>Scroll</span>
-            <span>16 years of experience</span>
           </div>
         </div>
       </section>
