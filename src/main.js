@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
+if (import.meta.env.DEV) window.ScrollTrigger = ScrollTrigger;
 
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -25,10 +26,6 @@ $$('.media img').forEach((img) => {
   if (img.complete && img.naturalWidth === 0) fail();
   img.addEventListener('error', fail);
 });
-const logo = $('[data-logo]');
-const logoFail = () => logo.closest('.nav-logo').classList.add('no-logo');
-if (logo.complete && logo.naturalWidth === 0) logoFail();
-logo.addEventListener('error', logoFail);
 
 // Mobile menu
 const menu = $('[data-menu]');
@@ -78,7 +75,10 @@ function initMotion() {
   const stackEls = ['#about', '#services', '#specialty', '#sold', '#team'].map((s) => $(s));
   const anchors = new Map();
   ScrollTrigger.addEventListener('refreshInit', () => {
-    stackEls.forEach((el) => el.classList.remove('stack'));
+    stackEls.forEach((el) => {
+      el.classList.remove('stack');
+      el.style.top = ''; // a leftover negative top would shift the (now relative) panel and skew every measurement
+    });
     $$('main section[id], main footer[id]').forEach((el) => anchors.set('#' + el.id, el.getBoundingClientRect().top + scrollY));
   });
   ScrollTrigger.addEventListener('refresh', () => {
@@ -172,6 +172,7 @@ function initHero() {
   const track = $('.hero-track');
   const hero = $('[data-hero]');
   const media = $('[data-hero-media]');
+  const cam = $('[data-hero-cam]');
   const copy = $('[data-hero-copy]');
   const title = $('.hero-title');
   const eyebrow = $('.hero-eyebrow');
@@ -199,10 +200,13 @@ function initHero() {
     .to([eyebrow, foot], { opacity: 0, duration: 0.14, ease: 'none' }, 0.04)
     .to(line2Words, { opacity: 1, yPercent: 0, duration: 0.12, stagger: 0.035, ease: 'power2.out' }, 0.26)
     .to(line2Words, { opacity: 0, yPercent: -50, filter: 'blur(4px)', duration: 0.1, stagger: 0.025, ease: 'power1.in' }, 0.5)
+    .fromTo(cam, { scale: 1, yPercent: 0 }, { scale: 1.16, yPercent: -4, duration: 1, ease: 'none' }, 0) // slow camera push
     .fromTo(hero, { scale: 1, '--dim': 0, borderRadius: 0 }, { scale: 0.9, '--dim': 0.75, borderRadius: 28, duration: 0.5, ease: 'none' }, 0.5);
 
   /* Video */
   if (!heroSrc) return;
+  video.addEventListener('loadeddata', () => video.classList.add('is-ready'), { once: true });
+  video.addEventListener('error', () => video.remove(), { once: true }); // no video yet → the still photo carries the hero
   video.src = heroSrc;
   const touch = !finePointer;
   if (touch) {
