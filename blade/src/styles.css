@@ -277,8 +277,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ribbon { position: absolute; left: -5%; width: 110%; top: 50%; overflow: hidden; padding: 14px 0; box-shadow: 0 14px 40px -18px rgba(10, 15, 36, 0.6); }
 .ribbon--blue { background: var(--blue); color: var(--white); transform: translateY(-50%) rotate(-2.4deg); }
 .ribbon--red { background: var(--night); color: var(--chrome); transform: translateY(-50%) rotate(2deg); }
-.ribbon-track { display: flex; width: max-content; gap: 28px; align-items: center; animation: ribbon 38s linear infinite; }
-.ribbon--red .ribbon-track { animation-direction: reverse; animation-duration: 46s; }
+.ribbon-track { display: flex; width: max-content; gap: 28px; align-items: center; animation: ribbon 22s linear infinite; }
+.ribbon--red .ribbon-track { animation-direction: reverse; animation-duration: 28s; }
 .ribbon span { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.04em; white-space: nowrap; }
 .ribbon b { color: var(--red-bright); font-size: 0.9em; }
 .ribbon--blue b { color: var(--white); opacity: 0.85; }
@@ -426,7 +426,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reviews-note { padding-bottom: 14px; color: rgba(255, 255, 255, 0.85); }
 .reviews .ph { color: #ffd2d2; margin-top: 6px; }
 .quotes { overflow: hidden; }
-.quotes-track { display: flex; gap: 18px; width: max-content; animation: ribbon 60s linear infinite; padding-left: 18px; }
+.quotes-track { display: flex; gap: 18px; width: max-content; animation: ribbon 40s linear infinite; padding-left: 18px; }
 .quotes:hover .quotes-track { animation-play-state: paused; }
 .quote { width: clamp(280px, 30vw, 420px); padding: 26px; border-radius: var(--radius); background: rgba(5, 8, 26, 0.22); border: 1px solid rgba(255, 255, 255, 0.2); }
 .quote blockquote { font-family: var(--display); font-weight: 700; font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.12; text-transform: uppercase; }
@@ -511,20 +511,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    Motion states
    ========================================================= */
 html.js.motion [data-fade] { opacity: 0; }
+/* Static layout: reduced motion, or a viewer that doesn't scroll the page (set by JS) */
+html.static .hero-track { height: auto; }
+html.static .hero { position: relative; }
+html.static .intro { margin-top: 0; }
+html.static .expand-track { height: auto; }
+html.static .expand-sticky { position: relative; height: auto; display: block; padding: 80px var(--gutter); }
+html.static .expand-text { position: relative; display: block; margin-bottom: 24px; }
+html.static .ex-l, html.static .ex-r { display: block; }
+html.static .expand-frame { width: 100%; height: min(70vh, 680px); }
+html.static .expand-frame::before { opacity: 1; }
+html.static .expand-caption { opacity: 1; }
+/* a viewer that stretches the page makes vh units huge, so cap the full-screen pieces */
+html.static .hero { height: min(100svh, 940px); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-track { height: auto; }
-  .hero { position: relative; }
-  .intro { margin-top: 0; }
-  .expand-track { height: auto; }
-  .expand-sticky { position: relative; height: auto; display: block; padding: 80px var(--gutter); }
-  .expand-text { position: relative; display: block; margin-bottom: 24px; }
-  .ex-l, .ex-r { display: block; }
-  .expand-frame { width: 100%; height: 70vh; }
-  .expand-frame::before { opacity: 1; }
-  .expand-caption { opacity: 1; }
   .ribbon-track, .quotes-track, .scroll-cue i::after, .pin--red { animation: none; }
   .quotes { overflow-x: auto; }
 }
+/* JS-driven marquees replace the CSS loop when motion is on */
+html.motion .ribbon-track, html.motion .quotes-track { animation: none; will-change: transform; }
 
 /* Spanish headline runs longer */
 html[lang='es'] .hero-title { font-size: clamp(3.2rem, 10.5vw, 10.5rem); }

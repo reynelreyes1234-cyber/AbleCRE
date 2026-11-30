@@ -150,7 +150,7 @@ $$('[data-menu-item]').forEach((item) => {
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', String(open));
-    if (reduced) {
+    if (!root.classList.contains('motion')) {
       body.hidden = !open;
       return;
     }
@@ -185,8 +185,13 @@ addEventListener('scroll', onScroll, { passive: true });
 
 applyLang(lang);
 
-if (reduced) {
+// Some viewers (in-app file previews, Quick Look) stretch the page to its full height instead of
+// scrolling it, so scroll-driven effects could never fire. Use the static layout there.
+// (vh units grow with such a frame, so compare the viewport with the physical screen too.)
+const scrollable = document.documentElement.scrollHeight > innerHeight * 1.5 && innerHeight < (screen.height || 1200) * 1.5 + 200;
+if (reduced || !scrollable) {
   root.classList.remove('js');
+  root.classList.add('static');
   $('.hero-inside').style.opacity = 0; // the street photo carries the static hero
 } else {
   initMotion();
@@ -216,6 +221,7 @@ function initMotion() {
   initHero();
   initExpand();
   initReveals();
+  initMarquees();
 
   const refresh = () => ScrollTrigger.refresh();
   addEventListener('load', refresh);
@@ -394,4 +400,52 @@ function initReveals() {
   });
 
   gsap.fromTo('.closing-media img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom top', scrub: true } });
+}
+
+/* ---------------------------------------------------------
+   Infinite marquees (ribbons + reviews): always drifting, and they
+   speed up and follow your scroll direction while you scroll
+   --------------------------------------------------------- */
+function initMarquees() {
+  const tracks = $$('[data-ribbon], [data-quotes]').map((el) => ({
+    el,
+    x: 0,
+    half: 0,
+    dir: el.closest('.ribbon--red') ? 1 : -1,
+    speed: el.matches('[data-quotes]') ? 45 : 80, // px per second at rest
+    paused: false,
+  }));
+  const measure = () => tracks.forEach((t) => (t.half = t.el.scrollWidth / 2)); // content is duplicated, so half = one loop
+  measure();
+  addEventListener('resize', measure);
+  document.fonts?.ready.then(measure);
+  $$('.quotes').forEach((q) => {
+    const t = tracks.find((k) => q.contains(k.el));
+    q.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && (t.paused = true));
+    q.addEventListener('pointerleave', () => (t.paused = false));
+  });
+
+  let boost = 0;
+  let sign = 1;
+  ScrollTrigger.create({
+    start: 0,
+    end: 'max',
+    onUpdate: (self) => {
+      const v = self.getVelocity();
+      if (v) sign = v > 0 ? 1 : -1;
+      boost = Math.max(boost, Math.min(Math.abs(v) / 250, 7));
+    },
+  });
+
+  gsap.ticker.add((time, dt) => {
+    boost *= 0.94;
+    const mult = (1 + boost) * sign;
+    tracks.forEach((t) => {
+      if (!t.half || t.paused) return;
+      t.x += t.dir * t.speed * mult * (dt / 1000);
+      if (t.x <= -t.half) t.x += t.half;
+      if (t.x > 0) t.x -= t.half;
+      t.el.style.transform = 'translate3d(' + t.x + 'px,0,0) skewX(' + (-boost * 1.6 * sign).toFixed(2) + 'deg)';
+    });
+  });
 }
