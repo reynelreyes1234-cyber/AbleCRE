@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --port 4174"
+    "preview": "vite preview --port 4174",
+    "build-preview": "vite build && node scripts/build-preview.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",
