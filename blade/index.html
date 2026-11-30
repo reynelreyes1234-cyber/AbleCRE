@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Blade Barbershop | Barbershop in Miami Lakes, Doral, Hialeah &amp; South Florida</title>
+    <meta name="description" content="Blade Barbershop: fades, beard work and hot towel shaves at 7 shops across South Florida, including Miami Lakes, Doral, Hialeah, Kendall, Miami Beach, Fontainebleau and Hollywood. Walk in or book a chair." />
+    <!-- Concept site: remove this line only once the owner approves going live. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b1230" />
+    <meta property="og:title" content="Blade Barbershop | Sharp cuts. Sharper you." />
+    <meta property="og:description" content="7 barbershops across South Florida. Fades, beards and hot towel shaves." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/media/hero-doral-poster.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/media/miami-lakes-storefront.webp" fetchpriority="high" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "HairSalon",
+            "@id": "#miami-lakes",
+            "name": "Blade Barbershop Miami Lakes",
+            "description": "Barbershop in Miami Lakes, FL",
+            "image": "/media/miami-lakes-storefront.webp",
+            "telephone": "+1-305-640-8262",
+            "email": "info@bladebarbershopfl.com",
+            "priceRange": "$$",
+            "address": { "@type": "PostalAddress", "streetAddress": "6851 Main St", "addressLocality": "Miami Lakes", "addressRegion": "FL", "postalCode": "33014", "addressCountry": "US" },
+            "openingHoursSpecification": [
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00" }
+            ],
+            "sameAs": ["https://www.instagram.com/bladebarbershopsfl/"]
+          },
+          { "@type": "HairSalon", "@id": "#doral", "name": "Blade Barbershop Doral", "description": "Barbershop in Doral, FL", "address": { "@type": "PostalAddress", "addressLocality": "Doral", "addressRegion": "FL", "addressCountry": "US" } },
+          { "@type": "HairSalon", "@id": "#miami-beach", "name": "Blade Barbershop Miami Beach", "description": "Barbershop in Miami Beach, FL", "address": { "@type": "PostalAddress", "addressLocality": "Miami Beach", "addressRegion": "FL", "addressCountry": "US" } },
+          { "@type": "HairSalon", "@id": "#kendall", "name": "Blade Barbershop Kendall", "description": "Barbershop in Kendall, FL", "address": { "@type": "PostalAddress", "addressLocality": "Kendall", "addressRegion": "FL", "addressCountry": "US" } },
+          { "@type": "HairSalon", "@id": "#fontainebleau", "name": "Blade Barbershop Fontainebleau", "description": "Barbershop in Fontainebleau, FL", "address": { "@type": "PostalAddress", "addressLocality": "Fontainebleau", "addressRegion": "FL", "addressCountry": "US" } },
+          { "@type": "HairSalon", "@id": "#hialeah", "name": "Blade Barbershop Hialeah", "description": "Barbershop in Hialeah, FL", "address": { "@type": "PostalAddress", "addressLocality": "Hialeah", "addressRegion": "FL", "addressCountry": "US" } },
+          { "@type": "HairSalon", "@id": "#hollywood", "name": "Blade Barbershop Hollywood", "description": "Barbershop in Hollywood, FL", "address": { "@type": "PostalAddress", "addressLocality": "Hollywood", "addressRegion": "FL", "addressCountry": "US" } }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#intro">Skip to content</a>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" data-nav>
+      <a class="brand" href="#top" aria-label="Blade Barbershop, back to top">
+        <!-- LOGO SPOT: drop the owner's logo file in public/media/ and replace this span with an <img>. -->
+        <span class="logo-slot" aria-hidden="true">Logo</span>
+        <span class="wordmark">Blade <small>Barbershop</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#specials" data-i18n="nav.specials">Specials</a>
+        <a href="#locations" data-i18n="nav.locations">Locations</a>
+        <a href="#barbers" data-i18n="nav.barbers">Barbers</a>
+      </nav>
+      <div class="nav-end">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button class="btn btn--blue nav-cta" type="button" data-book data-i18n="cta.book">Book a Chair</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO: walk in from the street ============ -->
+      <section class="hero-track" id="top" aria-label="Introduction" data-hero-track>
+        <div class="hero" data-hero>
+          <div class="hero-layer hero-street" data-street>
+            <img src="/media/miami-lakes-storefront.webp" alt="Blade Barbershop storefront on Main Street in Miami Lakes" width="1206" height="665" fetchpriority="high" data-street-img />
+          </div>
+          <div class="hero-layer hero-inside" data-inside>
+            <picture>
+              <source media="(max-width: 760px)" srcset="/media/hero-doral-poster-mobile.webp" />
+              <img src="/media/hero-doral-poster.webp" alt="" width="1040" height="620" />
+            </picture>
+            <video
+              class="hero-video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+              data-hero-video
+              data-src-desktop="/media/hero-doral.mp4"
+              data-src-mobile="/media/hero-doral-mobile.mp4"
+            ></video>
+          </div>
+          <div class="hero-shade"></div>
+          <div class="hero-dim" data-hero-dim></div>
+
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow" data-hero-in><span class="dot"></span> <span data-i18n="hero.eyebrow">Blade Barbershop · South Florida</span></p>
+            <h1 class="hero-title">
+              <span class="mask"><span class="line" data-i18n="hero.l1">Sharp cuts.</span></span>
+              <span class="mask"><span class="line line--red" data-i18n="hero.l2">Sharper you.</span></span>
+            </h1>
+            <p class="hero-sub" data-hero-in data-i18n="hero.sub">Fades, beard work and hot towel shaves by barbers with 15+ years behind the chair. Walk in or book ahead.</p>
+            <div class="hero-ctas" data-hero-in>
+              <button class="btn btn--blue btn--lg" type="button" data-book><span data-i18n="cta.book">Book a Chair</span> <i aria-hidden="true">→</i></button>
+              <a class="btn btn--glass btn--lg" href="#locations" data-i18n="cta.find">Find a Location</a>
+            </div>
+          </div>
+
+          <div class="hero-foot" data-hero-foot>
+            <span class="hero-chip">
+              <span class="chip-a" data-chip="street"><i class="pin" aria-hidden="true"></i>Miami Lakes · 6851 Main St</span>
+              <span class="chip-b" data-chip="inside"><i class="pin pin--red" aria-hidden="true"></i><span data-i18n="hero.inside">Inside the Doral shop</span></span>
+            </span>
+            <span class="hero-count" data-i18n="hero.count">7 shops across South Florida</span>
+            <span class="scroll-cue"><i></i><span data-i18n="hero.scroll">Scroll to walk in</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INTRO ============ -->
+      <section class="intro on-light" id="intro">
+        <div class="wrap intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="idx">01</span> <span data-i18n="intro.eyebrow">The Blade standard</span></p>
+            <h2 class="display intro-title">
+              <span class="reveal-line">Every fade</span>
+              <span class="reveal-line">
+                <span class="inline-pic" data-inline-pic><img src="/media/doral-cut-close.webp" alt="" width="900" height="900" loading="lazy" /></span>
+                <span class="t-blue">finished</span>
+              </span>
+              <span class="reveal-line">by hand.</span>
+            </h2>
+            <p class="lead" data-fade>
+              Clean lines, sharp fades and real conversation. Blade has been cutting across South Florida for more than 15 years, and every shop is
+              built for families, regulars and first-timers alike.
+            </p>
+            <ul class="facts" role="list">
+              <li data-fade><b>7</b><span>Shops in South Florida</span></li>
+              <li data-fade><b>15+</b><span>Years of experience</span></li>
+              <li data-fade><b>4.7<sup>★</sup></b><span>Google rating, Miami Lakes</span></li>
+              <li data-fade><b>7</b><span>Days a week</span></li>
+            </ul>
+          </div>
+          <figure class="media intro-photo parallax" data-fade data-label="Shop photo here">
+            <img src="/media/doral-cut.webp" alt="A Blade barber at work on a client wearing a branded Blade cape" width="1040" height="1300" loading="lazy" />
+            <figcaption class="stamp"><span data-i18n="intro.stamp">Walk-ins welcome</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ribbons, like a ticker tape across the page -->
+      <div class="ribbons" aria-hidden="true">
+        <div class="ribbon ribbon--red"><div class="ribbon-track" data-ribbon>
+          <span>Book a chair</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Open 7 days</span><b>✦</b><span>7 locations</span><b>✦</b><span>Book a chair</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Open 7 days</span><b>✦</b><span>7 locations</span><b>✦</b>
+        </div></div>
+        <div class="ribbon ribbon--blue"><div class="ribbon-track" data-ribbon>
+          <span>Skin fades</span><b>★</b><span>Hot towel shaves</span><b>★</b><span>Beard sculpting</span><b>★</b><span>Kids cuts</span><b>★</b><span>Hair designs</span><b>★</b><span>Skin fades</span><b>★</b><span>Hot towel shaves</span><b>★</b><span>Beard sculpting</span><b>★</b><span>Kids cuts</span><b>★</b><span>Hair designs</span><b>★</b>
+        </div></div>
+      </div>
+
+      <!-- ============ IMAGE EXPANSION ============ -->
+      <section class="expand-track" aria-label="Experience" data-expand>
+        <div class="expand-sticky" data-expand-sticky>
+          <h2 class="display expand-text">
+            <span class="ex-l" data-ex-l>15+ years</span>
+            <span class="ex-r" data-ex-r><span class="t-blue">behind</span> the chair.</span>
+          </h2>
+          <figure class="media expand-frame" data-expand-frame data-label="Shop photo here">
+            <img src="/media/doral-wide.webp" alt="The Doral shop floor at night, with a basketball-hoop ceiling ring lit in red" width="1040" height="1720" loading="lazy" />
+          </figure>
+          <div class="expand-caption" data-expand-caption>
+            <p class="eyebrow"><span class="dot dot--red"></span> Blade Doral</p>
+            <p class="display expand-quote">Where great haircuts <span class="t-red">meet</span> entertainment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="services on-light" id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="idx">02</span> <span data-i18n="services.eyebrow">Services</span></p>
+              <h2 class="display h2" data-split>The <span class="t-blue">menu.</span></h2>
+            </div>
+            <p class="section-note" data-fade>Tap a category to see what's included. Prices vary by location; <span class="ph">$XX</span> marks a price the shop fills in.</p>
+          </div>
+
+          <ol class="menu" role="list">
+            <li class="menu-item" data-menu-item>
+              <button class="menu-row" type="button" aria-expanded="false">
+                <span class="menu-n">01</span><span class="menu-name">Haircuts</span><span class="menu-count">4 services</span><span class="menu-plus" aria-hidden="true"></span>
+              </button>
+              <div class="menu-body" hidden>
+                <ul class="price-list" role="list">
+                  <li><div><h3>Men's Haircut</h3><p>Clipper or scissor cut of your choice, finished with a clean line-up.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Haircut + Beard</h3><p>A full haircut plus beard trim, shape and line-up.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Scissors Cut</h3><p>Shears only, for longer styles, texture and natural movement.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Shape Up</h3><p>Line-up of the hairline, temples and neckline. No full cut.</p></div><span class="ph">$XX</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="menu-item" data-menu-item>
+              <button class="menu-row" type="button" aria-expanded="false">
+                <span class="menu-n">02</span><span class="menu-name">Beard</span><span class="menu-count">2 services</span><span class="menu-plus" aria-hidden="true"></span>
+              </button>
+              <div class="menu-body" hidden>
+                <ul class="price-list" role="list">
+                  <li><div><h3>Shape Up + Beard</h3><p>Hairline line-up with a full beard trim and shape.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Beard / Goatee Trim</h3><p>Trim and shape the beard or goatee, with crisp cheek and neck lines.</p></div><span class="ph">$XX</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="menu-item" data-menu-item>
+              <button class="menu-row" type="button" aria-expanded="false">
+                <span class="menu-n">03</span><span class="menu-name">Hot Towel Shave</span><span class="menu-count">1 service</span><span class="menu-plus" aria-hidden="true"></span>
+              </button>
+              <div class="menu-body" hidden>
+                <ul class="price-list" role="list">
+                  <li><div><h3>Hot Towel Shave</h3><p>Hot towels, warm lather and a close straight-razor shave.</p></div><span class="ph">$XX</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="menu-item" data-menu-item>
+              <button class="menu-row" type="button" aria-expanded="false">
+                <span class="menu-n">04</span><span class="menu-name">Kids &amp; Seniors</span><span class="menu-count">2 services</span><span class="menu-plus" aria-hidden="true"></span>
+              </button>
+              <div class="menu-body" hidden>
+                <ul class="price-list" role="list">
+                  <li><div><h3>Kids Haircut</h3><p>For kids under 12. Patient barbers, any style.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Senior Haircut</h3><p>For clients 65 and over.</p></div><span class="ph">$XX</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="menu-item" data-menu-item>
+              <button class="menu-row" type="button" aria-expanded="false">
+                <span class="menu-n">05</span><span class="menu-name">Add-ons</span><span class="menu-count">7 extras</span><span class="menu-plus" aria-hidden="true"></span>
+              </button>
+              <div class="menu-body" hidden>
+                <ul class="price-list" role="list">
+                  <li><div><h3>Eyebrows</h3><p>Brow clean-up and shaping.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Black Mask</h3><p>Peel-off charcoal mask that lifts oil and blackheads.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Shampoo</h3><p>Wash and condition before or after your cut.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Style Blower</h3><p>Blow-dry and style to finish the look.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Hair Design</h3><p>Custom lines and patterns cut in by hand.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Hair Color</h3><p>Color for the hair, from subtle to bold.</p></div><span class="ph">$XX</span></li>
+                  <li><div><h3>Bigen</h3><p>Bigen dye to darken and define the beard or hairline.</p></div><span class="ph">$XX</span></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ SPECIALS (card grid) ============ -->
+      <section class="specials on-dark" id="specials">
+        <div class="wrap">
+          <div class="section-head section-head--center">
+            <p class="eyebrow"><span class="idx">03</span> <span data-i18n="specials.eyebrow">Signature packages</span></p>
+            <h2 class="display h2" data-split>House <span class="t-red">specials.</span></h2>
+          </div>
+
+          <div class="packages">
+            <article class="pkg" data-fade>
+              <figure class="media" data-label="Shop photo here">
+                <img src="/media/doral-cut.webp" alt="Barber finishing a client's beard" width="1040" height="1300" loading="lazy" />
+              </figure>
+              <div class="pkg-body">
+                <p class="pkg-tag">Package</p>
+                <h3 class="display pkg-name">MVP <span class="t-blue">Package</span></h3>
+                <p class="pkg-includes">Haircut <i>+</i> Beard <i>+</i> Eyebrows</p>
+                <div class="pkg-foot"><span class="ph ph--lg">$XX</span><button class="link-arrow" type="button" data-book>Book this <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+            <article class="pkg" data-fade>
+              <figure class="media" data-label="Hot towel shave photo here">
+                <img src="/media/doral-cut-close.webp" alt="Close-up of a barber detailing a client's beard" width="900" height="900" loading="lazy" />
+              </figure>
+              <div class="pkg-body">
+                <p class="pkg-tag">Package</p>
+                <h3 class="display pkg-name">CEO <span class="t-red">Special</span></h3>
+                <p class="pkg-includes">Haircut <i>+</i> Hot Towel Shave</p>
+                <div class="pkg-foot"><span class="ph ph--lg">$XX</span><button class="link-arrow" type="button" data-book>Book this <span aria-hidden="true">→</span></button></div>
+              </div>
+            </article>
+          </div>
+
+          <ul class="tiles" role="list">
+            <li class="tile" data-fade>
+              <figure class="media" data-label="Shop photo here"><img src="/media/doral-hoop.webp" alt="" width="1040" height="700" loading="lazy" /></figure>
+              <h3 class="display">Men's Cut</h3><p>Fade, taper or scissor cut <span class="ph">$XX</span></p>
+            </li>
+            <li class="tile" data-fade>
+              <figure class="media is-missing" data-label="Hot towel shave photo here"></figure>
+              <h3 class="display">Hot Towel Shave</h3><p>Straight razor finish <span class="ph">$XX</span></p>
+            </li>
+            <li class="tile" data-fade>
+              <figure class="media is-missing" data-label="Kids cut photo here"></figure>
+              <h3 class="display">Kids Cut</h3><p>Under 12 <span class="ph">$XX</span></p>
+            </li>
+            <li class="tile" data-fade>
+              <figure class="media is-missing" data-label="Hair design photo here"></figure>
+              <h3 class="display">Hair Design</h3><p>Lines &amp; patterns <span class="ph">$XX</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ LOCATIONS ============ -->
+      <section class="locations on-light" id="locations">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="idx">04</span> <span data-i18n="locations.eyebrow">Locations</span></p>
+              <h2 class="display h2" data-split>7 shops. <span class="t-blue">One</span> standard.</h2>
+            </div>
+            <p class="section-note" data-fade>Tap an address for directions or a number to call. Hours shown are for Miami Lakes; other shops may vary.</p>
+          </div>
+
+          <article class="loc-feature" data-fade>
+            <figure class="media parallax" data-label="Storefront photo here">
+              <img src="/media/miami-lakes-storefront.webp" alt="Blade Barbershop Miami Lakes storefront, 6851 Main St" width="1206" height="665" loading="lazy" />
+            </figure>
+            <div class="loc-feature-body">
+              <p class="eyebrow"><span class="dot dot--red"></span> Featured shop</p>
+              <h3 class="display loc-city">Miami Lakes</h3>
+              <a class="loc-line" href="https://www.google.com/maps/search/?api=1&query=Blade+Barbershop+6851+Main+St+Miami+Lakes+FL+33014" target="_blank" rel="noopener">6851 Main St, Miami Lakes, FL 33014 <span aria-hidden="true">↗</span></a>
+              <a class="loc-line loc-phone" href="tel:+13056408262">(305) 640-8262</a>
+              <dl class="hours">
+                <div><dt>Mon – Sat</dt><dd>10 AM – 8 PM</dd></div>
+                <div><dt>Sunday</dt><dd>10 AM – 6 PM</dd></div>
+              </dl>
+              <p class="rating"><b>4.7 ★</b> on Google, from about 238 reviews</p>
+              <div class="loc-actions">
+                <!-- BOOKING: point this at the shop's booking page (Booksy, Squire, etc.) once there is one. -->
+                <a class="btn btn--blue" href="tel:+13056408262"><span data-i18n="cta.bookHere">Book here</span></a>
+                <a class="btn btn--line" href="tel:+13056408262" data-i18n="cta.call">Call</a>
+              </div>
+            </div>
+          </article>
+
+          <ul class="loc-grid" role="list" data-locations></ul>
+        </div>
+      </section>
+
+      <!-- ============ BARBERS ============ -->
+      <section class="barbers on-dark" id="barbers">
+        <div class="barbers-bg" aria-hidden="true"><img src="/media/shop-logo-wall.webp" alt="" loading="lazy" width="1400" height="1400" /></div>
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="idx">05</span> <span data-i18n="barbers.eyebrow">The team</span></p>
+              <h2 class="display h2" data-split>Meet the <span class="t-red">barbers.</span></h2>
+            </div>
+            <p class="section-note" data-fade>Portraits, names and specialties to be added with each barber's permission.</p>
+          </div>
+          <ul class="people" role="list">
+            <li class="person" data-fade><figure class="media is-missing" data-label="Barber portrait here"></figure><h3 class="display">Barber name</h3><p>Skin fades &amp; tapers</p><span class="person-shop">Miami Lakes</span></li>
+            <li class="person" data-fade><figure class="media is-missing" data-label="Barber portrait here"></figure><h3 class="display">Barber name</h3><p>Beards &amp; hot towel shaves</p><span class="person-shop">Miami Lakes</span></li>
+            <li class="person" data-fade><figure class="media is-missing" data-label="Barber portrait here"></figure><h3 class="display">Barber name</h3><p>Designs &amp; kids cuts</p><span class="person-shop">Doral</span></li>
+            <li class="person" data-fade><figure class="media is-missing" data-label="Barber portrait here"></figure><h3 class="display">Barber name</h3><p>Scissor work &amp; color</p><span class="person-shop">Hialeah</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ REVIEWS ============ -->
+      <section class="reviews" aria-label="Reviews">
+        <div class="wrap reviews-head">
+          <p class="display reviews-score">4.7<span class="t-red">★</span></p>
+          <p class="reviews-note">Google rating, Miami Lakes (about 238 reviews).<br /><span class="ph">Sample quotes below. Replace with real Google reviews.</span></p>
+        </div>
+        <div class="quotes" aria-label="Sample reviews">
+          <div class="quotes-track" data-quotes>
+            <figure class="quote"><blockquote>"Best fade I've had in years. In and out on a Saturday, no stress."</blockquote><figcaption>★★★★★ Sample review</figcaption></figure>
+            <figure class="quote"><blockquote>"My son actually looks forward to haircuts now. The barbers are so patient."</blockquote><figcaption>★★★★★ Sample review</figcaption></figure>
+            <figure class="quote"><blockquote>"The hot towel shave is worth every penny. Clean shop, great vibe."</blockquote><figcaption>★★★★★ Sample review</figcaption></figure>
+            <figure class="quote"><blockquote>"Friendly crew, game on the TV, and my beard has never looked better."</blockquote><figcaption>★★★★★ Sample review</figcaption></figure>
+            <figure class="quote"><blockquote>"Walked in, got a chair in ten minutes. Lines were perfect."</blockquote><figcaption>★★★★★ Sample review</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INSTAGRAM ============ -->
+      <section class="insta on-light" aria-label="Instagram">
+        <div class="wrap">
+          <div class="insta-head">
+            <p class="eyebrow"><span class="idx">06</span> Instagram</p>
+            <a class="display insta-handle" href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener">@bladebarbershopsfl <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="insta-grid" role="list">
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media" data-label="Post"><img src="/media/doral-hoop.webp" alt="" loading="lazy" width="1040" height="700" /></figure></a></li>
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media" data-label="Post"><img src="/media/doral-cut-close.webp" alt="" loading="lazy" width="900" height="900" /></figure></a></li>
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media" data-label="Post"><img src="/media/shop-logo-wall.webp" alt="" loading="lazy" width="1400" height="1400" /></figure></a></li>
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media" data-label="Post"><img src="/media/doral-wide.webp" alt="" loading="lazy" width="1040" height="1720" /></figure></a></li>
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media is-missing" data-label="Instagram post here"></figure></a></li>
+            <li data-fade><a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener" aria-label="Blade on Instagram"><figure class="media is-missing" data-label="Instagram post here"></figure></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CLOSING CTA ============ -->
+      <section class="closing on-dark" id="book" aria-label="Book">
+        <div class="closing-media" aria-hidden="true"><img src="/media/doral-hoop.webp" alt="" loading="lazy" width="1040" height="700" /></div>
+        <div class="wrap closing-inner">
+          <p class="eyebrow"><span class="dot dot--red"></span> <span data-i18n="closing.eyebrow">7 shops · open 7 days</span></p>
+          <h2 class="display closing-title" data-split><span data-i18n="closing.l1">Your next cut</span> <span class="t-red" data-i18n="closing.l2">is waiting.</span></h2>
+          <div class="hero-ctas">
+            <button class="btn btn--blue btn--lg" type="button" data-book><span data-i18n="cta.book">Book a Chair</span> <i aria-hidden="true">→</i></button>
+            <a class="btn btn--glass btn--lg" href="tel:+13056408262" data-i18n="cta.callML">Call Miami Lakes</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer on-dark">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="display footer-mark">Blade</p>
+          <p class="footer-small">Barbershop · South Florida</p>
+          <p class="footer-contact"><a href="mailto:info@bladebarbershopfl.com">info@bladebarbershopfl.com</a></p>
+          <p class="footer-social">
+            <a href="https://www.instagram.com/bladebarbershopsfl/" target="_blank" rel="noopener">Instagram</a>
+            <a href="#" class="ph" title="Add the Facebook page URL">Facebook URL</a>
+          </p>
+        </div>
+        <div>
+          <p class="label">Locations</p>
+          <ul class="footer-list" role="list" data-footer-locations></ul>
+        </div>
+        <div>
+          <p class="label">Hours (Miami Lakes)</p>
+          <ul class="footer-list" role="list">
+            <li>Mon – Sat · 10 AM – 8 PM</li>
+            <li>Sunday · 10 AM – 6 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-base">
+        <p>© <span data-year></span> Blade Barbershop</p>
+        <p class="concept-tag">Concept redesign by [Your Name]. Not the official Blade Barbershop website.</p>
+      </div>
+    </footer>
+
+    <!-- Sticky mobile book bar -->
+    <div class="mobile-bar" data-mobile-bar>
+      <button class="btn btn--blue" type="button" data-book data-i18n="cta.book">Book a Chair</button>
+      <a class="btn btn--call" href="tel:+13056408262" aria-label="Call Blade Miami Lakes"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+    </div>
+
+    <!-- Booking sheet -->
+    <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <h2 class="display" id="sheet-title" data-i18n="sheet.title">Pick your shop</h2>
+          <button class="sheet-close" type="button" data-sheet-close aria-label="Close">✕</button>
+        </div>
+        <p class="sheet-note" data-i18n="sheet.note">Call to book, or tap an address for directions. Walk-ins are always welcome.</p>
+        <ul class="sheet-list" role="list" data-sheet-list></ul>
+      </div>
+    </dialog>
+  </body>
+</html>
